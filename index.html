@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SK Biryani - Authentic Taste</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #d97706;
+            --primary-dark: #b45309;
+            --secondary: #dc2626;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --accent: #fbbf24;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(135deg, rgba(31, 41, 55, 0.98), rgba(55, 65, 81, 0.95));
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(31, 41, 55, 1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: logoGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes logoGlow {
+            0%, 100% { filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.5)); }
+            50% { filter: drop-shadow(0 0 15px rgba(251, 191, 36, 0.8)); }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            height: 90vh;
+            background: linear-gradient(135deg, rgba(217, 119, 6, 0.9), rgba(180, 83, 9, 0.8)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%231f2937" width="1200" height="600"/><path fill="%23d97706" opacity="0.1" d="M0 300 Q300 200 600 300 T1200 300 V600 H0 Z"/></svg>') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(251, 191, 36, 0.2), transparent 50%),
+                        radial-gradient(circle at 70% 50%, rgba(220, 38, 38, 0.2), transparent 50%);
+            animation: heroGlow 8s ease-in-out infinite;
+        }
+
+        @keyframes heroGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            animation: slideIn 1s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .cta-button:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(251, 191, 36, 0.6);
+        }
+
+        .cta-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(217, 119, 6, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .feature-card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* About Section */
+        .about {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #4b5563;
+        }
+
+        .about-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(217, 119, 6, 0.3), transparent);
+            z-index: 1;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Menu Section */
+        .menu {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(217, 119, 6, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+
+        .menu-card:hover::before {
+            opacity: 1;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(217, 119, 6, 0.3);
+        }
+
+        .menu-image {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .menu-card:hover .menu-image img {
+            transform: scale(1.15) rotate(2deg);
+        }
+
+        .menu-info {
+            padding: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .menu-info h3 {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-info p {
+            color: #6b7280;
+            margin-bottom: 1rem;
+        }
+
+        .menu-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        .order-btn {
+            padding: 10px 25px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(217, 119, 6, 0.3);
+        }
+
+        .order-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(217, 119, 6, 0.5);
+        }
+
+        /* Sides Section */
+        .sides-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .side-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .side-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(217, 119, 6, 0.2);
+        }
+
+        .side-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .side-info {
+            padding: 1rem;
+        }
+
+        .side-info h4 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+            color: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid rgba(251, 191, 36, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            color: var(--dark);
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(251, 191, 36, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(251, 191, 36, 0.5);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .info-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--accent);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .info-item:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .info-item h3 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Order Section */
+        .order-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #fbbf24 100%);
+        }
+
+        .order-form {
+            max-width: 600px;
+            margin: 3rem auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .order-form select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .order-form select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p {
+            color: #9ca3af;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: all 0.3s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .about-content,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Floating Particles */
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float-particle 10s linear infinite;
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, var(--dark) 0%, #374151 100%);
+            padding: 4rem 2rem;
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item {
+            position: relative;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(251, 191, 36, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px) scale(1.05);
+            border-color: var(--accent);
+            box-shadow: 0 20px 50px rgba(251, 191, 36, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .stat-label {
+            color: #d1d5db;
+            font-size: 1.1rem;
+        }
+
+        /* Image Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            position: relative;
+            margin: 5% auto;
+            max-width: 90%;
+            max-height: 80%;
+            animation: zoomIn 0.3s ease;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10001;
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+        }
+
+        /* Enhanced Menu Card Effects */
+        .menu-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+
+        .menu-card:hover::after {
+            left: 100%;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, #f9fafb, #ffffff);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            transition: all 0.4s ease;
+            border-left: 5px solid var(--accent);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 5rem;
+            color: var(--accent);
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(217, 119, 6, 0.2);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: #4b5563;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .author-info h4 {
+            color: var(--primary-dark);
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info .rating {
+            color: var(--accent);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            padding: 5rem 2rem;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><path fill="rgba(255,255,255,0.05)" d="M0,200 Q300,100 600,200 T1200,200 L1200,400 L0,400 Z"/></svg>') bottom/cover no-repeat;
+            animation: wave 10s linear infinite;
+        }
+
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        /* Badge/Tag Styles */
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(251, 191, 36, 0.2);
+            color: var(--accent);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 0.3rem;
+            border: 2px solid var(--accent);
+        }
+
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--dark), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            animation: fadeOut 1s ease 1.5s forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        .loading-spinner {
+            width: 80px;
+            height: 80px;
+            border: 8px solid rgba(251, 191, 36, 0.2);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Parallax Effect */
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* Enhanced Button with Arrow */
+        .btn-arrow {
+            position: relative;
+            padding-right: 50px;
+        }
+
+        .btn-arrow::after {
+            content: '→';
+            position: absolute;
+            right: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-arrow:hover::after {
+            right: 15px;
+        }
+
+        /* Image Zoom on Click */
+        .zoomable {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .zoomable:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="modalImage" style="width: 100%; height: auto;">
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">🍛 SK Biryani</div>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#order">Order Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Crave the Flavor. Taste the Tradition.</h1>
+            <p>The Authentic Biryani Experience, handcrafted for Foodies.</p>
+            <a href="#order" class="cta-button"><span>Order SK Biryani Now</span></a>
+        </div>
+        <!-- Floating Particles -->
+        <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 30%; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 50%; animation-delay: 4s;"></div>
+        <div class="particle" style="left: 70%; animation-delay: 6s;"></div>
+        <div class="particle" style="left: 90%; animation-delay: 8s;"></div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item reveal">
+                <div class="stat-icon">❤️</div>
+                <span class="stat-number" data-target="10000">0</span>
+                <div class="stat-label">Happy Customers</div>
+            </div>
+            <div class="stat-item reveal">
+                <div class="stat-icon">⭐</div>
+                <span class="stat-number" data-target="4.9">0</span>
+                <div class="stat-label">Average Rating</div>
+            </div>
+            <div class="stat-item reveal">
+                <div class="stat-icon">🍛</div>
+                <span class="stat-number" data-target="50000">0</span>
+                <div class="stat-label">Biryanis Served</div>
+            </div>
+            <div class="stat-item reveal">
+                <div class="stat-icon">🏆</div>
+                <span class="stat-number" data-target="15">0</span>
+                <div class="stat-label">Years of Excellence</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title reveal">Why Foodies Love SK Biryani</h2>
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🌶️</div>
+                    <h3>Signature Spice Blend</h3>
+                    <p>Our 15+ spices are hand-ground daily for unmatched aroma and depth of flavor.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🍚</div>
+                    <h3>Perfect 'Dum Pukht' Cooking</h3>
+                    <p>Traditional slow-cooking ensures every grain of basmati rice absorbs the rich essence.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🔥</div>
+                    <h3>Premium Quality Ingredients</h3>
+                    <p>We use only fresh, locally sourced meat and vegetables for superior taste.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text reveal">
+                    <h2>Our Journey to Authentic Flavor</h2>
+                    <p>SK Biryani was born out of a deep respect for the art of traditional Indian cooking. We didn't want to just serve biryani; we wanted to perfect it.</p>
+                    <p>Since our start, our mission has been to provide an <strong>"Uncompromised, Authentic Biryani"</strong> that speaks to the true 'foodie' spirit.</p>
+                    <p>Our secret lies in the <strong>"Dum Pukht"</strong> technique—sealing the pot to allow the slow, gentle heat to infuse the spices, rice, and protein perfectly. This meticulous process ensures a dish where every bite is an explosion of flavor and aroma.</p>
+                    <p>We are passionate about quality, dedicated to tradition, and committed to delivering joy in every pot.</p>
+                </div>
+                <div class="about-image reveal">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Crect fill='%23d97706' width='600' height='400'/%3E%3Ctext x='50%25' y='50%25' font-size='48' text-anchor='middle' fill='white' dy='.3em'%3ECooking Process%3C/text%3E%3C/svg%3E" alt="Cooking Process">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <div class="container">
+            <h2 class="section-title reveal">Explore Our Signature Menu</h2>
+            
+            <h3 style="font-size: 2rem; margin: 3rem 0 1.5rem; color: var(--primary-dark); text-align: center;">Biryani & Main Dishes</h3>
+            <div class="menu-grid">
+                <div class="menu-card reveal">
+                    <div class="menu-image">
+                        <img class="zoomable" src="Chicken 65.jpg" alt="Classic Chicken Biryani" onclick="openModal(this.src)">
+                    </div>
+                    <div class="menu-info">
+                        <h3>Classic Chicken Biryani</h3>
+                        <div style="margin-bottom: 0.5rem;">
+                            <span class="badge">Best Seller</span>
+                            <span class="badge">Spicy</span>
+                        </div>
+                        <p>Slow-cooked tender chicken pieces blended with fragrant basmati rice and signature SK spices.</p>
+                        <div class="menu-footer">
+                            <span class="price">₹320</span>
+                            <button class="order-btn" onclick="orderItem('Classic Chicken Biryani', 320)">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card reveal">
+                    <div class="menu-image">
+                        <img class="zoomable" src="Mutton biriyani.jpg" alt="Hyderabadi Mutton Biryani" onclick="openModal(this.src)">
+                    </div>
+                    <div class="menu-info">
+                        <h3>Hyderabadi Mutton Biryani</h3>
+                        <div style="margin-bottom: 0.5rem;">
+                            <span class="badge">Premium</span>
+                            <span class="badge">Chef's Special</span>
+                        </div>
+                        <p>Succulent lamb pieces marinated overnight and cooked dum style for deep flavor.</p>
+                        <div class="menu-footer">
+                            <span class="price">₹450</span>
+                            <button class="order-btn" onclick="orderItem('Hyderabadi Mutton Biryani', 450)">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card reveal">
+                    <div class="menu-image">
+                        <img class="zoomable" src="Veg biriyani.jpg" alt="Spicy Vegetable Biryani" onclick="openModal(this.src)">
+                    </div>
+                    <div class="menu-info">
+                        <h3>Spicy Vegetable Biryani</h3>
+                        <div style="margin-bottom: 0.5rem;">
+                            <span class="badge">Vegetarian</span>
+                            <span class="badge">Healthy</span>
+                        </div>
+                        <p>Fresh seasonal vegetables and paneer cooked with mild spices and saffron-infused rice.</p>
+                        <div class="menu-footer">
+                            <span class="price">₹280</span>
+                            <button class="order-btn" onclick="orderItem('Spicy Vegetable Biryani', 280)">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="font-size: 2rem; margin: 4rem 0 1.5rem; color: var(--primary-dark); text-align: center;">Sides & Desserts</h3>
+            <div class="sides-grid">
+                <div class="side-card reveal">
+                    <img class="zoomable" src="Chicken 65.jpg" alt="Chicken 65" onclick="openModal(this.src)">
+                    <div class="side-info">
+                        <h4>Chicken 65</h4>
+                        <span class="price">₹200</span>
+                    </div>
+                </div>
+
+                <div class="side-card reveal">
+                    <img class="zoomable"  src="Raita.jpg" alt="Raita" onclick="openModal(this.src)">
+                    <div class="side-info">
+                        <h4>Raita (Yogurt Dip)</h4>
+                        <span class="price">₹50</span>
+                    </div>
+                </div>
+
+                <div class="side-card reveal">
+                    <img class="zoomable" src="Gulab.jpeg" alt="Gulab Jamun" onclick="openModal(this.src)">
+                    <div class="side-info">
+                        <h4>Gulab Jamun (2 Pcs)</h4>
+                        <span class="price">₹120</span>
+                    </div>
+                </div>
+
+                <div class="side-card reveal">
+                    <img class="zoomable" src="Lassi.jpg" alt="Lassi" onclick="openModal(this.src)">
+                    <div class="side-info">
+                        <h4>Lassi (Sweet/Salt)</h4>
+                        <span class="price">₹100</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title reveal">What Our Customers Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card reveal">
+                    <p class="testimonial-text">"The best biryani I've ever tasted! The authentic flavors and perfect dum cooking technique make SK Biryani stand out. It's like eating at my grandmother's home!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RS</div>
+                        <div class="author-info">
+                            <h4>Rajesh Sharma</h4>
+                            <div class="rating">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <p class="testimonial-text">"I ordered the Hyderabadi Mutton Biryani and was blown away by the quality! The meat was so tender and the spices were perfectly balanced. Will definitely order again!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">PK</div>
+                        <div class="author-info">
+                            <h4>Priya Kumar</h4>
+                            <div class="rating">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <p class="testimonial-text">"As a vegetarian, I'm always skeptical about veg biryani, but SK Biryani changed my mind completely. The vegetable biryani is absolutely delicious and full of flavor!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AM</div>
+                        <div class="author-info">
+                            <h4>Arun Menon</h4>
+                            <div class="rating">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section reveal">
+        <div class="cta-content">
+            <h2>Ready to Change Your Dinner Plans?</h2>
+            <p>Experience the authentic taste of traditional Indian biryani, delivered fresh to your doorstep. Don't wait – your perfect meal is just a click away!</p>
+            <a href="#order" class="cta-button btn-arrow"><span>Start Your Order Now</span></a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: var(--accent);">Connect with SK Biryani</h2>
+            <div class="contact-grid">
+                <div class="contact-form reveal">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--accent);">Send Us a Message</h3>
+                    <form onsubmit="submitContactForm(event)">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea placeholder="Your message" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Submit Inquiry</button>
+                    </form>
+                </div>
+
+                <div class="contact-info reveal">
+                    <div class="info-item">
+                        <h3>📍 Address</h3>
+                        <p>332, Paper Mills Road, Bunder Garden, Perambur, Chennai, Tamil Nadu 600011</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>📞 Phone</h3>
+                        <p>+91 98765 43210</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>🕒 Hours</h3>
+                        <p>10:00 AM - 11:00 PM (Daily)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section class="order-section" id="order">
+        <div class="container">
+            <h2 class="section-title reveal">Place Your Express Order</h2>
+            <div class="order-form reveal">
+                <form onsubmit="submitOrder(event)">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" id="orderName" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Select Dish</label>
+                        <select id="orderDish" required onchange="updatePrice()">
+                            <option value="">-- Choose an Item --</option>
+                            <option value="Classic Chicken Biryani|320">Classic Chicken Biryani (₹320)</option>
+                            <option value="Hyderabadi Mutton Biryani|450">Hyderabadi Mutton Biryani (₹450)</option>
+                            <option value="Spicy Vegetable Biryani|280">Spicy Vegetable Biryani (₹280)</option>
+                            <option value="Chicken 65|200">Chicken 65 (₹200)</option>
+                            <option value="Raita|50">Raita (₹50)</option>
+                            <option value="Gulab Jamun|120">Gulab Jamun (₹120)</option>
+                            <option value="Lassi|100">Lassi (₹100)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" id="orderQuantity" min="1" value="1" required onchange="updatePrice()">
+                    </div>
+                    <div class="form-group">
+                        <label>Total Price</label>
+                        <input type="text" id="totalPrice" value="₹0" readonly style="font-size: 1.5rem; font-weight: bold; color: var(--secondary);">
+                    </div>
+                    <button type="submit" class="submit-btn">Confirm Order & Checkout</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 SK Biryani. All rights reserved. | Crafted with Passion and Spices </p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll reveal animation
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', reveal);
+        reveal(); // Initial check
+
+        // Animated Counter for Stats
+        let counterStarted = false;
+        
+        function animateCounter(element, target, duration = 2000) {
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target % 1 === 0 ? target : target.toFixed(1);
+                    clearInterval(timer);
+                } else {
+                    element.textContent = current % 1 === 0 ? Math.floor(current) : current.toFixed(1);
+                }
+            }, 16);
+        }
+
+        function checkCounters() {
+            if (counterStarted) return;
+            
+            const statsSection = document.querySelector('.stats');
+            if (!statsSection) return;
+            
+            const rect = statsSection.getBoundingClientRect();
+            const isVisible = rect.top < window.innerHeight && rect.bottom >= 0;
+            
+            if (isVisible) {
+                counterStarted = true;
+                document.querySelectorAll('.stat-number').forEach(stat => {
+                    const target = parseFloat(stat.getAttribute('data-target'));
+                    animateCounter(stat, target);
+                });
+            }
+        }
+
+        window.addEventListener('scroll', checkCounters);
+        checkCounters(); // Initial check
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '70px';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.background = 'rgba(31, 41, 55, 0.98)';
+                navLinks.style.padding = '1rem';
+            }
+        }
+
+        // Image Modal Functions
+        function openModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            modal.style.display = 'block';
+            modalImg.src = imageSrc;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Order item function
+        function orderItem(itemName, price) {
+            document.getElementById('orderDish').value = `${itemName}|${price}`;
+            document.getElementById('orderQuantity').value = 1;
+            updatePrice();
+            
+            // Smooth scroll to order section
+            const orderSection = document.getElementById('order');
+            orderSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            // Highlight the form briefly
+            const orderForm = document.querySelector('.order-form');
+            orderForm.style.boxShadow = '0 0 30px rgba(251, 191, 36, 0.6)';
+            setTimeout(() => {
+                orderForm.style.boxShadow = '0 20px 60px rgba(0, 0, 0, 0.2)';
+            }, 1000);
+        }
+
+        // Update price
+        function updatePrice() {
+            const dishSelect = document.getElementById('orderDish');
+            const quantity = parseInt(document.getElementById('orderQuantity').value) || 0;
+            
+            if (dishSelect.value) {
+                const price = parseInt(dishSelect.value.split('|')[1]);
+                const total = price * quantity;
+                document.getElementById('totalPrice').value = `₹${total}`;
+            } else {
+                document.getElementById('totalPrice').value = '₹0';
+            }
+        }
+
+        // Submit contact form
+        function submitContactForm(event) {
+            event.preventDefault();
+            
+            // Show success animation
+            const submitBtn = event.target.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = '✓ Message Sent!';
+            submitBtn.style.background = 'linear-gradient(135deg, #48bb78, #38a169)';
+            
+            setTimeout(() => {
+                submitBtn.textContent = originalText;
+                submitBtn.style.background = '';
+                event.target.reset();
+            }, 3000);
+        }
+
+        // Submit order
+        function submitOrder(event) {
+            event.preventDefault();
+            const name = document.getElementById('orderName').value;
+            const dish = document.getElementById('orderDish').value.split('|')[0];
+            const quantity = document.getElementById('orderQuantity').value;
+            const total = document.getElementById('totalPrice').value;
+            
+            if (!dish) {
+                alert('Please select a dish!');
+                return;
+            }
+            
+            // Create success message
+            const successMsg = document.createElement('div');
+            successMsg.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(135deg, #48bb78, #38a169);
+                color: white;
+                padding: 3rem;
+                border-radius: 20px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+                z-index: 10000;
+                text-align: center;
+                animation: zoomIn 0.3s ease;
+            `;
+            successMsg.innerHTML = `
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">🎉 Order Confirmed!</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">Name: <strong>${name}</strong></p>
+                <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">Dish: <strong>${dish}</strong></p>
+                <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">Quantity: <strong>${quantity}</strong></p>
+                <p style="font-size: 1.5rem; margin-top: 1rem;">Total: <strong>${total}</strong></p>
+                <p style="margin-top: 1.5rem; opacity: 0.9;">Your delicious biryani will be delivered soon!</p>
+            `;
+            
+            document.body.appendChild(successMsg);
+            
+            setTimeout(() => {
+                successMsg.style.animation = 'fadeOut 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(successMsg);
+                }, 300);
+            }, 4000);
+            
+            event.target.reset();
+            updatePrice();
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (window.innerWidth <= 768) {
+                        document.getElementById('navLinks').style.display = 'none';
+                    }
+                }
+            });
+        });
+
+        // Add parallax effect to hero
+        window.addEventListener('scroll', function() {
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                const scrolled = window.pageYOffset;
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Initialize AOS-like animations on load
+        window.addEventListener('load', function() {
+            // Trigger initial reveal
+            setTimeout(() => {
+                reveal();
+                checkCounters();
+            }, 100);
+        });
+    </script>
+</body>
+</html>
